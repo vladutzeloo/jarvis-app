@@ -19,18 +19,18 @@ export function initAudioHud(): void {
   container.innerHTML = `
     <div class="wah-title">
       <span>AUDIO</span>
-      <button class="wah-mute" data-mute title="Mute / unmute SFX">
+      <button class="wah-mute" data-mute aria-label="${isMuted() ? 'Unmute SFX' : 'Mute SFX'}" title="${isMuted() ? 'Unmute SFX' : 'Mute SFX'}">
         ${isMuted() ? "🔇" : "🔊"}
       </button>
     </div>
     <div class="wah-row">
-      <span class="wah-label">SFX</span>
-      <input class="wah-slider" data-sfx-slider type="range" min="0" max="100" step="1" value="${sfxPct}">
+      <span class="wah-label" id="wah-sfx-label">SFX</span>
+      <input class="wah-slider" data-sfx-slider type="range" min="0" max="100" step="1" value="${sfxPct}" aria-labelledby="wah-sfx-label">
       <span class="wah-val" data-sfx-val>${sfxPct}</span>
     </div>
     <div class="wah-row">
-      <span class="wah-label">MUS</span>
-      <input class="wah-slider" data-mus-slider type="range" min="0" max="100" step="1" value="${musPct}">
+      <span class="wah-label" id="wah-mus-label">MUS</span>
+      <input class="wah-slider" data-mus-slider type="range" min="0" max="100" step="1" value="${musPct}" aria-labelledby="wah-mus-label">
       <span class="wah-val" data-mus-val>${musPct}</span>
     </div>
   `;
@@ -45,6 +45,8 @@ export function initAudioHud(): void {
     const nowMuted = !isMuted();
     setMuted(nowMuted);
     muteBtn.textContent = nowMuted ? "🔇" : "🔊";
+    muteBtn.setAttribute("aria-label", nowMuted ? "Unmute SFX" : "Mute SFX");
+    muteBtn.title = nowMuted ? "Unmute SFX" : "Mute SFX";
   });
 
   sfxSlider.addEventListener("input", () => {
