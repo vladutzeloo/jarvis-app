@@ -19,18 +19,18 @@ export function initAudioHud(): void {
   container.innerHTML = `
     <div class="wah-title">
       <span>AUDIO</span>
-      <button class="wah-mute" data-mute title="Mute / unmute SFX">
+      <button class="wah-mute" data-mute title="Mute / unmute SFX" aria-label="Mute / unmute SFX">
         ${isMuted() ? "🔇" : "🔊"}
       </button>
     </div>
     <div class="wah-row">
       <span class="wah-label">SFX</span>
-      <input class="wah-slider" data-sfx-slider type="range" min="0" max="100" step="1" value="${sfxPct}">
+      <input class="wah-slider" data-sfx-slider type="range" min="0" max="100" step="1" value="${sfxPct}" aria-label="SFX volume">
       <span class="wah-val" data-sfx-val>${sfxPct}</span>
     </div>
     <div class="wah-row">
       <span class="wah-label">MUS</span>
-      <input class="wah-slider" data-mus-slider type="range" min="0" max="100" step="1" value="${musPct}">
+      <input class="wah-slider" data-mus-slider type="range" min="0" max="100" step="1" value="${musPct}" aria-label="Music volume">
       <span class="wah-val" data-mus-val>${musPct}</span>
     </div>
   `;
