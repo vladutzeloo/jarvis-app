@@ -174,7 +174,7 @@
       </div>
       <main id="chat" class="chat"></main>
       <footer class="chat-footer">
-        <textarea id="input" placeholder="Ask JARVIS - or click the mic..." rows="2" autofocus></textarea>
+        <textarea id="input" aria-label="Chat input" placeholder="Ask JARVIS - or click the mic..." rows="2" autofocus></textarea>
         <button id="mic" title="Dictate (click to start/stop)">Mic</button>
         <button id="send">Send</button>
       </footer>
@@ -363,7 +363,7 @@
           </div>
           <ul class="radio-stations" id="radio-stations"></ul>
           <div class="radio-rail-search">
-            <input id="radio-search-input" type="text" placeholder="search genre / artist..." spellcheck="false" />
+            <input id="radio-search-input" type="text" aria-label="Search genre or artist" placeholder="search genre / artist..." spellcheck="false" />
             <button id="radio-search-btn" class="ghost" title="Search">Go</button>
           </div>
           <div class="radio-rail-tip">
@@ -450,7 +450,7 @@
 
             <div class="radio-crossfader">
               <span class="radio-crossfader-label">CROSSFADE A - B</span>
-              <input id="radio-crossfader" type="range" min="0" max="100" value="50" />
+              <input id="radio-crossfader" type="range" min="0" max="100" value="50" aria-label="Crossfade A to B" />
               <div class="radio-crossfader-marks"><span></span><span></span><span></span></div>
             </div>
 
@@ -484,7 +484,7 @@
     <section class="view" data-view="brain">
       <div class="brain-pane">
         <div class="brain-header">
-          <input id="brain-search" placeholder="Search your knowledge base..." />
+          <input id="brain-search" aria-label="Search knowledge base" placeholder="Search your knowledge base..." />
           <button id="brain-viz-mode" class="ghost" title="Switch to 3D viz">3D</button>
           <button id="brain-settings" class="ghost" title="Configure vault">Settings</button>
         </div>
@@ -578,25 +578,25 @@
       <div class="settings-section">
         <div class="settings-row">
           <label for="settings-temperature">Temperature <span class="settings-hint">randomness</span></label>
-          <span class="settings-value" id="settings-temperature-value">0.7</span>
+          <span class="settings-value" id="settings-temperature-value" aria-hidden="true">0.7</span>
         </div>
         <input type="range" id="settings-temperature" min="0" max="2" step="0.05" value="0.7" />
 
         <div class="settings-row">
           <label for="settings-top-p">Top-p <span class="settings-hint">nucleus</span></label>
-          <span class="settings-value" id="settings-top-p-value">0.9</span>
+          <span class="settings-value" id="settings-top-p-value" aria-hidden="true">0.9</span>
         </div>
         <input type="range" id="settings-top-p" min="0" max="1" step="0.01" value="0.9" />
 
         <div class="settings-row">
           <label for="settings-top-k">Top-k <span class="settings-hint">candidate count</span></label>
-          <span class="settings-value" id="settings-top-k-value">40</span>
+          <span class="settings-value" id="settings-top-k-value" aria-hidden="true">40</span>
         </div>
         <input type="range" id="settings-top-k" min="1" max="100" step="1" value="40" />
 
         <div class="settings-row">
           <label for="settings-repeat-penalty">Repeat penalty</label>
-          <span class="settings-value" id="settings-repeat-penalty-value">1.05</span>
+          <span class="settings-value" id="settings-repeat-penalty-value" aria-hidden="true">1.05</span>
         </div>
         <input type="range" id="settings-repeat-penalty" min="1" max="2" step="0.01" value="1.05" />
       </div>
@@ -605,13 +605,13 @@
         <div class="settings-section-label">Limits</div>
         <div class="settings-row">
           <label for="settings-num-ctx">Context window</label>
-          <span class="settings-value" id="settings-num-ctx-value">4096</span>
+          <span class="settings-value" id="settings-num-ctx-value" aria-hidden="true">4096</span>
         </div>
         <input type="range" id="settings-num-ctx" min="512" max="32768" step="512" value="4096" />
 
         <div class="settings-row">
           <label for="settings-num-predict">Max output tokens <span class="settings-hint">-1 = unlimited</span></label>
-          <span class="settings-value" id="settings-num-predict-value">unlimited</span>
+          <span class="settings-value" id="settings-num-predict-value" aria-hidden="true">unlimited</span>
         </div>
         <input type="range" id="settings-num-predict" min="-1" max="4096" step="64" value="-1" />
       </div>
@@ -660,7 +660,7 @@
         </div>
         <div class="settings-row">
           <label for="settings-wow-volume">Volume</label>
-          <span class="settings-value" id="settings-wow-volume-value">60%</span>
+          <span class="settings-value" id="settings-wow-volume-value" aria-hidden="true">60%</span>
         </div>
         <input type="range" id="settings-wow-volume" min="0" max="1" step="0.05" value="0.6" />
         <div class="settings-actions">
@@ -671,7 +671,7 @@
       </div>
 
       <div class="settings-section">
-        <div class="settings-section-label">System prompt</div>
+        <label for="settings-system-prompt" class="settings-section-label">System prompt</label>
         <textarea id="settings-system-prompt" rows="5" placeholder="You are JARVIS, a personal AI assistant. Be concise, helpful, and direct."></textarea>
         <div class="settings-actions">
           <button id="settings-reset" class="ghost" title="Reset all to defaults">Reset</button>
