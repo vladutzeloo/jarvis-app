@@ -19,19 +19,19 @@ export function initAudioHud(): void {
   container.innerHTML = `
     <div class="wah-title">
       <span>AUDIO</span>
-      <button class="wah-mute" data-mute title="Mute / unmute SFX">
+      <button class="wah-mute" data-mute aria-label="Mute or unmute SFX" title="Mute / unmute SFX">
         ${isMuted() ? "🔇" : "🔊"}
       </button>
     </div>
     <div class="wah-row">
-      <span class="wah-label">SFX</span>
-      <input class="wah-slider" data-sfx-slider type="range" min="0" max="100" step="1" value="${sfxPct}">
-      <span class="wah-val" data-sfx-val>${sfxPct}</span>
+      <span class="wah-label" aria-hidden="true">SFX</span>
+      <input class="wah-slider" data-sfx-slider type="range" min="0" max="100" step="1" aria-label="SFX Volume" value="${sfxPct}">
+      <span class="wah-val" data-sfx-val aria-hidden="true">${sfxPct}</span>
     </div>
     <div class="wah-row">
-      <span class="wah-label">MUS</span>
-      <input class="wah-slider" data-mus-slider type="range" min="0" max="100" step="1" value="${musPct}">
-      <span class="wah-val" data-mus-val>${musPct}</span>
+      <span class="wah-label" aria-hidden="true">MUS</span>
+      <input class="wah-slider" data-mus-slider type="range" min="0" max="100" step="1" aria-label="Music Volume" value="${musPct}">
+      <span class="wah-val" data-mus-val aria-hidden="true">${musPct}</span>
     </div>
   `;
 
